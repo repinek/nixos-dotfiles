@@ -5,10 +5,10 @@
   ...
 }:
 with lib; let
-  cfg = config.modules.games.osu-lazer.user;
+  cfg = config.modules.gaming.osu-lazer.user;
   mkHiddenDesktopFile = import ../../../lib/mkHiddenDesktopFile.nix;
 in {
-  options.modules.games.osu-lazer.user.enable = mkEnableOption "osu!lazer";
+  options.modules.gaming.osu-lazer.user.enable = mkEnableOption "osu!lazer";
 
   config = mkIf cfg.enable {
     home.packages = [

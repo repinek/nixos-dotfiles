@@ -5,9 +5,9 @@
   ...
 }:
 with lib; let
-  cfg = config.modules.games.gamemode.system;
+  cfg = config.modules.gaming.gamemode.system;
 in {
-  options.modules.games.gamemode.system.enable = mkEnableOption "GameMode";
+  options.modules.gaming.gamemode.system.enable = mkEnableOption "GameMode";
 
   config = mkIf cfg.enable {
     programs.gamemode = {

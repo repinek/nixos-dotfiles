@@ -76,7 +76,7 @@ nixos-dotfiles
 │   │   ├── noctalia
 │   │   └── theme
 │   ├── editors
-│   ├── games
+│   ├── gaming 
 │   ├── hardware
 │   │   ├── audio
 │   │   └── nvidia

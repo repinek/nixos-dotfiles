@@ -23,10 +23,12 @@
     ../../modules/editors/re/il2cpp-inspector-redux/user.nix
     ../../modules/editors/zed/user.nix
 
-    ../../modules/games/osu-lazer/user.nix
-    ../../modules/games/prismlauncher/user.nix
-    ../../modules/games/steamguard-cli/user.nix
-    ../../modules/games/touhou/user.nix
+    ../../modules/gaming/cemu/user.nix
+    ../../modules/gaming/mangohud/user.nix
+    ../../modules/gaming/osu-lazer/user.nix
+    ../../modules/gaming/prismlauncher/user.nix
+    ../../modules/gaming/steamguard-cli/user.nix
+    ../../modules/gaming/touhou/user.nix
 
     ../../modules/programs/alacritty/user.nix
     ../../modules/programs/anki/user.nix
@@ -90,7 +92,9 @@
     zed.user.enable = true;
   };
 
-  modules.games = {
+  modules.gaming = {
+    cemu.user.enable = false;
+    mangohud.user.enable = true;
     osu-lazer.user.enable = true;
     prismlauncher.user.enable = false;
     steamguard-cli.user.enable = true;

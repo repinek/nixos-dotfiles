@@ -21,8 +21,8 @@
     ../../modules/desktop/hypr/system.nix
     ../../modules/desktop/ly/system.nix
 
-    ../../modules/games/gamemode/system.nix
-    ../../modules/games/steam/system.nix
+    ../../modules/gaming/gamemode/system.nix
+    ../../modules/gaming/steam/system.nix
 
     ../../modules/hardware/audio/system.nix
     ../../modules/hardware/nvidia/system.nix
@@ -62,7 +62,7 @@
     };
   };
 
-  modules.games = {
+  modules.gaming = {
     gamemode.system.enable = true;
     steam.system.enable = true;
   };

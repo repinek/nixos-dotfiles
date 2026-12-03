@@ -5,7 +5,7 @@
   ...
 }:
 with lib; let
-  cfg = config.modules.games.touhou.user;
+  cfg = config.modules.gaming.touhou.user;
   thcrapProton = pkgs.thcrap-steam-proton-wrapper.overrideAttrs (old: {
     postPatch =
       (old.postPatch or "")
@@ -15,7 +15,7 @@ with lib; let
       '';
   });
 in {
-  options.modules.games.touhou.user.enable = mkEnableOption "Touhou Steam Proton wrapper";
+  options.modules.gaming.touhou.user.enable = mkEnableOption "Touhou Steam Proton wrapper";
 
   config = mkIf cfg.enable {
     home.packages = [

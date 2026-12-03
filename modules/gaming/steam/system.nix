@@ -4,9 +4,9 @@
   ...
 }:
 with lib; let
-  cfg = config.modules.games.steam.system;
+  cfg = config.modules.gaming.steam.system;
 in {
-  options.modules.games.steam.system.enable = mkEnableOption "Steam";
+  options.modules.gaming.steam.system.enable = mkEnableOption "Steam";
 
   config = mkIf cfg.enable {
     programs.steam = {

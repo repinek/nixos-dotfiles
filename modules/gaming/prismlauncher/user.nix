@@ -4,9 +4,9 @@
   ...
 }:
 with lib; let
-  cfg = config.modules.games.prismlauncher.user;
+  cfg = config.modules.gaming.prismlauncher.user;
 in {
-  options.modules.games.prismlauncher.user.enable = mkEnableOption "Prism Launcher";
+  options.modules.gaming.prismlauncher.user.enable = mkEnableOption "Prism Launcher";
 
   config = mkIf cfg.enable {
     programs.prismlauncher = {
