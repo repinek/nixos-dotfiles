@@ -15,7 +15,7 @@ in {
     programs.anki = {
       enable = true;
 
-      language = "en_GB";
+      language = "uk_UA";
 
       reduceMotion = true;
       style = "native";
