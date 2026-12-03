@@ -18,6 +18,7 @@
 
     ../../modules/editors/nixvim/user.nix
     ../../modules/editors/obsidian/user.nix
+    ../../modules/editors/re/ghidra/user.nix
     ../../modules/editors/re/ida-pro/user.nix
     ../../modules/editors/re/il2cpp-inspector-redux/user.nix
     ../../modules/editors/zed/user.nix
@@ -82,6 +83,7 @@
     nixvim.user.enable = true;
     obsidian.user.enable = true;
     re = {
+      ghidra.user.enable = true;
       ida-pro.user.enable = true;
       il2cpp-inspector-redux.user.enable = true;
     };

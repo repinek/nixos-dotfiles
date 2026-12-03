@@ -11,6 +11,7 @@ in {
   options.modules.editors.re.ida-pro.user.enable = mkEnableOption "IDA Pro disassembler and debugger";
 
   config = mkIf cfg.enable {
+    # TODO describe settings
     home.packages = [pkgs.ida-pro];
 
     xdg.dataFile = mkHiddenDesktopFile "com.hex_rays.HVUI.pro._9_2.desktop" "IDA Pro 9.2 HVUI";
