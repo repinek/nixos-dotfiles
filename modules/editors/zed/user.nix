@@ -133,6 +133,8 @@ in {
           show_nav_history_buttons = true;
         };
 
+        window_decorations = "server";
+
         # Panels
         collaboration_panel.button = false;
 
