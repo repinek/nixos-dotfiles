@@ -86,7 +86,7 @@ in {
         ${concatMapStringsSep "\n" (command: "  hl.exec_cmd(${toLua command})") startupCommands}
         end)
 
-        -- Noctalia generates ~/.config/hypr/noctalia.lua at runtime.
+        -- Noctalia generates ~/.config/hypr/noctalia.lua at runtime
         local noctalia_ok, noctalia = pcall(function()
           return require("noctalia")
         end)

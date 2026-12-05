@@ -13,6 +13,7 @@
 
     ../../modules/desktop/hypr/user.nix
     ../../modules/desktop/mime/user.nix
+    ../../modules/desktop/niri/user.nix
     ../../modules/desktop/noctalia/user.nix
     ../../modules/desktop/theme/user.nix
 
@@ -77,6 +78,7 @@
     };
 
     mime.user.enable = true;
+    niri.user.enable = true;
     noctalia.user.enable = true;
     theme.user.enable = true;
   };

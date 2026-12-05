@@ -1,0 +1,166 @@
+// This is kinda backported from hyprland
+// Maybe later I will do more shared config that this, but later
+
+// The optional file is still watched for changes, so if you create it later, the config will automatically reload and apply the new settings.
+include optional=true "/home/repinek/.config/niri/noctalia.kdl"
+
+input {
+    keyboard {
+        xkb {
+            layout "us,ru"
+            options "grp:alt_shift_toggle"
+        }
+
+        repeat-rate 50
+        repeat-delay 250
+    }
+
+    mouse {
+        accel-profile "flat"
+        accel-speed 0.0
+    }
+
+    focus-follows-mouse
+    warp-mouse-to-focus
+}
+
+output "DP-3" {
+    // `niri msg outputs`
+    mode "2560x1440@165.000"
+    scale 1
+    transform "normal"
+}
+
+layout {
+    gaps 0
+
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    default-column-width { proportion 0.5; }
+
+    // Decorations
+    focus-ring { off; } // Should be the same as gaps
+    border { width 2; }
+    shadow { off; }
+}
+
+animations {
+    // Keep default animations
+}
+
+cursor {
+    xcursor-theme "Bibata-Modern-Classic"
+    xcursor-size 20
+}
+
+// Disable client side decorations
+prefer-no-csd
+
+// Do not show important hotkeys at startup
+hotkey-overlay { skip-at-startup; }
+
+screenshot-path "~/Media/Screenshots/%Y/%m/Screenshot_%Y-%m-%d_%H-%M-%S.png"
+
+// Window rules
+// TODO: move workspace rules from hyprland
+// TODO: make a bind to block out windows
+window-rule {
+    match app-id="^librewolf$"
+
+    block-out-from "screencast"
+}
+
+layer-rule {
+    match namespace="^noctalia-notification$"
+
+    block-out-from "screencast" // kind="hide" waiting for update
+
+// TODO: make overview backdrop color the same as noctalia theme
+
+// Disable Alt + Tab, Mod + Tab, Mod + ~
+recent-windows { off; }
+
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // Open applications with Mod + key
+    Mod+Q repeat=false hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
+    Mod+E repeat=false hotkey-overlay-title="Open a File Manager: Nemo" { spawn "nemo"; }
+    Mod+B repeat=false hotkey-overlay-title="Open a Browser: LibreWolf" { spawn "librewolf"; }
+
+    // Noctalia IPC with Mod + key
+    Mod+R hotkey-overlay-title="Open Application Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+I hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia msg session lock"; }
+    Mod+Shift+V hotkey-overlay-title="Open Clipboard History" { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    Mod+Shift+P hotkey-overlay-title="Open Session Menu" { spawn-sh "noctalia msg panel-toggle session"; }
+
+    // Manage windows and columns with Mod + key
+    Mod+C repeat=false { close-window; }
+    Mod+F repeat=false { maximize-column; }
+    Mod+Shift+F repeat=false { fullscreen-window; }
+    Mod+W repeat=false { switch-preset-column-width; }
+    // TODO: custom floating script
+    Mod+V repeat=false { toggle-window-floating; }
+    // Mod+Shift+V repeat=false { switch-focus-between-floating-and-tiling; } conflict with noctalia idk
+
+    // Should I here column or window? I don't know...
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-or-workspace-down; }
+    Mod+K { focus-window-or-workspace-up; }
+    Mod+L { focus-column-right; }
+
+    Mod+Shift+H { move-column-left; }
+    Mod+Shift+J { move-window-down-or-to-workspace-down; }
+    Mod+Shift+K { move-window-up-or-to-workspace-up; }
+    Mod+Shift+L { move-column-right; }
+
+    Mod+O { consume-window-into-column; }
+    Mod+P { expel-window-from-column; }
+
+    // Quit Niri with Mod + Shift + M
+    Mod+Shift+M repeat=false { quit; }
+
+    // Take screenshots with Print
+    Print repeat=false hotkey-overlay-title="Take a Region Screenshot" { screenshot; }
+    Ctrl+Print repeat=false hotkey-overlay-title="Take a Screen Screenshot" { screenshot-screen; }
+    Alt+Print repeat=false hotkey-overlay-title="Take a Window Screenshot" { screenshot-window; }
+    // Ctrl+Shift+Print hotkey-overlay-title="Pick Screen Color" { spawn "noctalia msg color-pick"; } Not available in current version, hyprpicker is not working since niri don't have wayland protocol
+    // Satty will be here later
+
+    // Switch workspaces with Mod + [1/9]
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    // Switch workspaces and move active window with Mod + Shift + [1/9]
+    Mod+Shift+1 { move-window-to-workspace 1; }
+    Mod+Shift+2 { move-window-to-workspace 2; }
+    Mod+Shift+3 { move-window-to-workspace 3; }
+    Mod+Shift+4 { move-window-to-workspace 4; }
+    Mod+Shift+5 { move-window-to-workspace 5; }
+    Mod+Shift+6 { move-window-to-workspace 6; }
+    Mod+Shift+7 { move-window-to-workspace 7; }
+    Mod+Shift+8 { move-window-to-workspace 8; }
+    Mod+Shift+9 { move-window-to-workspace 9; }
+
+    // Switch workspaces with Mod + WheelScrool [Up/Down]
+    Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+
+    // Locked bindings for Noctalia OSD
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioPlay allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioPause allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+}

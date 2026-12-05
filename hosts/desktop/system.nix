@@ -20,6 +20,7 @@
 
     ../../modules/desktop/hypr/system.nix
     ../../modules/desktop/ly/system.nix
+    ../../modules/desktop/niri/system.nix
 
     ../../modules/gaming/gamemode/system.nix
     ../../modules/gaming/steam/system.nix
@@ -60,6 +61,7 @@
       enable = true;
       remove_brightness_keys = true;
     };
+    niri.system.enable = true;
   };
 
   modules.gaming = {
