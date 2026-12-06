@@ -11,8 +11,9 @@ in {
 
   imports = [
     ./settings.nix
-    ./templates/wallpaper.nix
     ./templates/fastfetch.nix
+    ./templates/niri_overview.nix
+    ./templates/wallpaper.nix
   ];
 
   config = mkIf cfg.enable {

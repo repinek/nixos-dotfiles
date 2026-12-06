@@ -1,8 +1,19 @@
 // This is kinda backported from hyprland
 // Maybe later I will do more shared config that this, but later
 
+// From documentation:
 // The optional file is still watched for changes, so if you create it later, the config will automatically reload and apply the new settings.
+
+// Noctalia official template
 include optional=true "/home/repinek/.config/niri/noctalia.kdl"
+
+// My Noctalia template to match the overview background to the theme
+include optional=true "/home/repinek/.config/niri/noctalia_overview.kdl"
+
+// My (almost) niri rules to block windows from screencasts
+include optional=true "/home/repinek/.local/state/niri/stream-privacy.kdl"
+
+spawn-at-startup "Throne" "-tray"
 
 input {
     keyboard {
@@ -24,6 +35,7 @@ input {
     warp-mouse-to-focus
 }
 
+// TODO: move to host settings
 output "DP-3" {
     // `niri msg outputs`
     mode "2560x1440@165.000"
@@ -50,7 +62,7 @@ layout {
 }
 
 animations {
-    // Keep default animations
+    // Keep default animations, 26.04 version
 }
 
 cursor {
@@ -66,27 +78,70 @@ hotkey-overlay { skip-at-startup; }
 
 screenshot-path "~/Media/Screenshots/%Y/%m/Screenshot_%Y-%m-%d_%H-%M-%S.png"
 
+// Workspaces
+workspace "browser"
+workspace "social"
+workspace "code"
+
 // Window rules
-// TODO: move workspace rules from hyprland
-// TODO: make a bind to block out windows
+// Open a full window instead 0.5
 window-rule {
     match app-id="^librewolf$"
+    match app-id=r#"^org\.telegram\.desktop$"#
+    match app-id=r#"^dev\.zed\.Zed$"#
+    match app-id="^codium$"
 
-    block-out-from "screencast"
+    default-column-width { proportion 1.0; }
+}
+
+window-rule {
+    match app-id="^librewolf$"
+    open-on-workspace "browser"
+    open-focused false
+}
+
+window-rule {
+    match app-id=r#"^org\.telegram\.desktop$"#
+    match app-id="^vesktop$"
+    // Exclude Telegram media viewer
+    exclude app-id=r#"^org\.telegram\.desktop$"# title="Media viewer|Переглядач медіа" // Language specific
+
+    open-on-workspace "social"
+    open-focused false
+}
+
+window-rule {
+    match app-id="^osu!$"
+    match app-id=r#"^com\.mojang\.minecraft$"#
+    match app-id="^codium$"
+    match app-id=r#"^dev\.zed\.Zed$"#
+
+    open-on-workspace "code"
+    open-focused false
+}
+
+window-rule {
+    match app-id=r#"^com\.obsproject\.Studio$"#
+
+    open-floating true
+    open-focused false
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 700; }
 }
 
 layer-rule {
     match namespace="^noctalia-notification$"
 
     block-out-from "screencast" // kind="hide" waiting for update
-
-// TODO: make overview backdrop color the same as noctalia theme
+}
 
 // Disable Alt + Tab, Mod + Tab, Mod + ~
 recent-windows { off; }
 
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
+
+    Mod+Ctrl+S repeat=false hotkey-overlay-title="Toggle App Visibility in Screencasts" { spawn "niri-toggle-screencast"; }
 
     // Open applications with Mod + key
     Mod+Q repeat=false hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
@@ -126,16 +181,16 @@ binds {
     Mod+Shift+M repeat=false { quit; }
 
     // Take screenshots with Print
-    Print repeat=false hotkey-overlay-title="Take a Region Screenshot" { screenshot; }
-    Ctrl+Print repeat=false hotkey-overlay-title="Take a Screen Screenshot" { screenshot-screen; }
-    Alt+Print repeat=false hotkey-overlay-title="Take a Window Screenshot" { screenshot-window; }
+    Print repeat=false hotkey-overlay-title="Take a Region Screenshot" { screenshot show-pointer=false; }
+    Ctrl+Print repeat=false hotkey-overlay-title="Take a Screen Screenshot" { screenshot-screen show-pointer=false; }
+    Alt+Print repeat=false hotkey-overlay-title="Take a Window Screenshot" { screenshot-window show-pointer=false; }
     // Ctrl+Shift+Print hotkey-overlay-title="Pick Screen Color" { spawn "noctalia msg color-pick"; } Not available in current version, hyprpicker is not working since niri don't have wayland protocol
     // Satty will be here later
 
     // Switch workspaces with Mod + [1/9]
-    Mod+1 { focus-workspace 1; }
-    Mod+2 { focus-workspace 2; }
-    Mod+3 { focus-workspace 3; }
+    Mod+1 { focus-workspace "browser"; }
+    Mod+2 { focus-workspace "social"; }
+    Mod+3 { focus-workspace "code"; }
     Mod+4 { focus-workspace 4; }
     Mod+5 { focus-workspace 5; }
     Mod+6 { focus-workspace 6; }
@@ -144,9 +199,9 @@ binds {
     Mod+9 { focus-workspace 9; }
 
     // Switch workspaces and move active window with Mod + Shift + [1/9]
-    Mod+Shift+1 { move-window-to-workspace 1; }
-    Mod+Shift+2 { move-window-to-workspace 2; }
-    Mod+Shift+3 { move-window-to-workspace 3; }
+    Mod+Shift+1 { move-window-to-workspace "browser"; }
+    Mod+Shift+2 { move-window-to-workspace "social"; }
+    Mod+Shift+3 { move-window-to-workspace "code"; }
     Mod+Shift+4 { move-window-to-workspace 4; }
     Mod+Shift+5 { move-window-to-workspace 5; }
     Mod+Shift+6 { move-window-to-workspace 6; }

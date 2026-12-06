@@ -6,6 +6,8 @@
 with lib; let
   cfg = config.modules.desktop.niri.user;
 in {
+  imports = [./screencast-toggle.nix];
+
   options.modules.desktop.niri.user.enable = mkEnableOption "Niri";
 
   config = mkIf cfg.enable {
