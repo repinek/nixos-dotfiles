@@ -93,12 +93,31 @@ in {
               city = "Yekaterinburg";
             };
 
-            userFiles = pkgs.writeTextDir "state.json" (builtins.toJSON {
-              repinek.recap."2026" = "dismissed";
-            });
+            # Added by AI: keep notifications dismissed and settings badges marked as seen
+            # From me, omg that's awful from declarative perspective
+            userFiles = pkgs.symlinkJoin {
+              name = "memory-forest-user-files";
+              paths = [
+                (pkgs.writeTextDir "state.json" (builtins.toJSON {
+                  repinek.recap."2026" = "dismissed";
+                }))
+                (pkgs.writeTextDir "news.json" (builtins.toJSON {
+                  seen = [
+                    "background-1.6"
+                    "nature-custom-1.7"
+                    "starry-night-free-1.4"
+                    "settings-1.2"
+                    "repainted-1.3"
+                    "nature-custom-1.7:settings"
+                    "background-1.6:settings"
+                    "layout-1.4:settings"
+                    "calendar-1.3:settings"
+                  ];
+                }))
+              ];
+            };
           })
 
-        # Added by AI: Study Time Stats
         (pkgs.anki-utils.buildAnkiAddon (finalAttrs: {
           pname = "study-time-stats";
           version = "2.1.4";
