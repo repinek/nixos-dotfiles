@@ -21,11 +21,11 @@ in {
       style = "native";
 
       addons = [
-        pkgs.ankiAddons.review-heatmap
+        # pkgs.ankiAddons.review-heatmap
         pkgs.ankiAddons.crowdanki
 
         (pkgs.anki-utils.buildAnkiAddon (finalAttrs: {
-          pname = "More_Decks_Stats_and_Time_Left";
+          pname = "more-decks-stats-and-time-left";
           version = "2.9";
           src = pkgs.fetchFromGitHub {
             owner = "cjdduarte";
@@ -38,22 +38,78 @@ in {
 
         # Buttons confirmation is very useful
         ((pkgs.anki-utils.buildAnkiAddon (finalAttrs: {
-          pname = "Anki-Advanced-Review-Bottombar";
-          version = "3.6.1";
+            pname = "anki-advanced-review-bottombar";
+            version = "3.6.1";
+            src = pkgs.fetchFromGitHub {
+              owner = "noobj2";
+              repo = "Anki-Advanced-Review-Bottombar";
+              rev = "7fd5c16090b5b7c0e2f26d040a6552680d29684c";
+              hash = "sha256-ah51DWf1DbULF580hMj360R5qPh3fHnYM6KGBtJrgh8=";
+            };
+            sourceRoot = "${finalAttrs.src.name}";
+          })).withConfig {
+            config = {
+              # This is real keys btw
+              "Button_   Info Button" = false;
+              "Button_   Skip Button" = false;
+            };
+          })
+
+        # Taken from Faria video
+        # https://www.youtube.com/watch?v=xc3kxYtDjJ4
+        ((pkgs.anki-utils.buildAnkiAddon (finalAttrs: {
+            pname = "memory-forest";
+            version = "1.8.0";
+            src = pkgs.fetchFromGitHub {
+              owner = "baraklevy20";
+              repo = "memory-forest";
+              rev = "fea5682d66a1f65d0d6435fe270034127792f157";
+              hash = "sha256-lfn7Xbc8kM0SO08YwU7YxMjisUpJECJx/cZRsEMv5bc=";
+            };
+            sourceRoot = "${finalAttrs.src.name}";
+
+            # Added by AI: restore Cherry blossom and adapt its river geometry for zooming
+            postPatch = let
+              cherryBlossomSrc = pkgs.fetchFromGitHub {
+                owner = "baraklevy20";
+                repo = "memory-forest";
+                rev = "3b9e3a3cd3385febee13c8d06914e804ba2aec2a";
+                hash = "sha256-tap2och22AhEcOpqIBuxtM2R/xY4/vaDJUscB60ilGg=";
+              };
+            in ''
+              cp ${cherryBlossomSrc}/web/envs/cherry_blossom.{js,json} web/envs/
+              substituteInPlace web/envs/cherry_blossom.js \
+                --replace-fail 'AF.landOf(env).center(p)' 'AF.landOf(env).center(p, env)' \
+                --replace-fail 'AF.landOf(env).halfWidth(p, env.W)' 'AF.landOf(env).halfWidth(p, env.W, env)'
+            '';
+          })).withConfig {
+            config = {
+              # https://github.com/baraklevy20/memory-forest/blob/fea5682d66a1f65d0d6435fe270034127792f157/config.json
+              environment = "daily";
+              weather = "auto";
+              time_of_day = "auto";
+              landscape = "daily";
+              landmark = "daily";
+              city = "Yekaterinburg";
+            };
+
+            userFiles = pkgs.writeTextDir "state.json" (builtins.toJSON {
+              repinek.recap."2026" = "dismissed";
+            });
+          })
+
+        # Added by AI: Study Time Stats
+        (pkgs.anki-utils.buildAnkiAddon (finalAttrs: {
+          pname = "study-time-stats";
+          version = "2.1.4";
           src = pkgs.fetchFromGitHub {
-            owner = "noobj2";
-            repo = "Anki-Advanced-Review-Bottombar";
-            rev = "7fd5c16090b5b7c0e2f26d040a6552680d29684c";
-            hash = "sha256-ah51DWf1DbULF580hMj360R5qPh3fHnYM6KGBtJrgh8=";
+            owner = "iamjustkoi";
+            repo = "StudyTimeStats";
+            rev = "40753916b59d1664950f0bef2414fd7900edad92";
+            hash = "sha256-yd/E1IK2Tu5jsYDwSf2og+y/oDS3ihgdOc1cEYWNTiw=";
           };
           sourceRoot = "${finalAttrs.src.name}";
-        })).withConfig {
-          config = {
-            # This is real keys btw
-            "Button_   Info Button" = false;
-            "Button_   Skip Button" = false;
-          };
-        })
+        }))
       ];
     };
   };
