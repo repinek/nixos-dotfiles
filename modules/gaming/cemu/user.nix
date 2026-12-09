@@ -10,6 +10,6 @@ in {
   options.modules.gaming.cemu.user.enable = mkEnableOption "Cemu - Wii U Emulator";
 
   config = mkIf cfg.enable {
-    home.packages = [ pkgs.cemu ];
+    home.packages = [pkgs.cemu];
   };
 }
