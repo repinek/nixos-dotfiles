@@ -3,14 +3,17 @@
 Declarative [NixOS](https://nixos.org) configuration with Home Manager for daily personal use.
 
 > Some NixOS dotfiles I've come across seem to be missing basic things you'd expect from a **daily-use computer**.  
-> Like, are you really using just a WM, Vim, Git, and a browser? What about an office suite, a video player, a file explorer or literally anything else? We live in a **capitalist world**.  
-> This configuration is my attempt at building a **complete, practical** desktop setup for _everyday use_, not just a minimal environment for writing code.
+> Like, are you really using just a WM, Vim, Git, and a browser? What about an office suite, a video player, a file explorer or literally anything else?
 >
-> Everyday convenience matters to me: opening files in the right applications, previewing them in the file manager, taking and annotating screenshots, sharing files between devices, etc.  
-> I mostly use **open-source software**, though.  
-> I use Nix to keep my setup _reproducible_, but I still configure some applications / features imperatively. Those manual settings are documented alongside the configuration.
+> This configuration is my attempt at building a **complete, practical NixOS desktop** setup for _my everyday use_ with the applications and little conveniences I need every day, not just a minimal environment for writing code. I mostly use **open-source software**.  
+> 
+> I care a lot about the little things that make a desktop comfortable for me.
+> 
+> I use Nix to keep my setup _reproducible_, but I'm fine with configuring some things manually when Home Manager doesn't support them or when doing it declaratively is too much of a hassle. Those manual settings are documented alongside the configration.
 >
-> I use AI mainly for questions and guidance while working on these dotfiles. If a file is vibecoded, I will explicitly note it in the comments.
+> I use AI for questions and guidance while working on these dotfiles. I usually try to write everything myself, unless it's like a random script. If file is vibecoded, I will say so in the comments.
+>
+> Unfortunately for you, I don't currently publish explanations of why I chose particular software, what my workflow looks like, or why I've configured things a certain way. You might find explanations in comments for some settings, but not too often.
 
 ##### Contents
 
@@ -32,10 +35,10 @@ Declarative [NixOS](https://nixos.org) configuration with Home Manager for daily
 ## Features
 
 - Everyday applications for files, documents, media, creative work and communication
-- Fully configured desktop experience with Hyprland and Noctalia Shell
+- Fully configured desktop experience with Niri / Hyprland and Noctalia Shell
 - Theme management with Noctalia Shell for wallpapers, GTK, Qt5/6, KColorScheme, btop, Alacritty, Fastfetch, Hyprland, VSCodium, Obsidian, Vesktop, LibreWolf, and OBS Studio
 - Useful [aliases](modules/shell/fish/fish-aliases.nix) in the shell
-- Ergonomic [keybindings](modules/desktop/hypr/hyprland/keybinds.nix) in Hyprland
+- Ergonomic keybindings in [Niri](modules/desktop/niri/config.kdl) / [Hyprland](modules/desktop/hypr/hyprland/keybinds.lua)
 - Declarative configs for a lot of apps, including [LibreWolf](modules/programs/browsers/librewolf/user.nix), [VSCodium](modules/editors/vscodium/user.nix), [Obsidian](modules/editors/obsidian/user.nix), [Zed](modules/editors/zed/user.nix), Anki, Nemo, etc.
 - Daily incremental [Btrfs backups](services/backup/) with seven-day retention
 
@@ -120,9 +123,7 @@ cd nixos-dotfiles
 
 Not needed right now, just ideas for when I have free time
 
-- [ ] Try quickshell
 - [ ] Do something with Obsidian (I don't like it after native apps, maybe switch it to something like NeoVim with plugins or Zed)
-- [ ] Try Niri one day
 - [ ] proxypin, httptoolkit, reqable* (or anything else for traffic capturing)
 
 There are also several `FIXME` and `TODO` comments.
