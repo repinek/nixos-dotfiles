@@ -31,7 +31,7 @@ in {
         "rose-pine-theme" # Rose Pine
 
         # Etc
-        "wakatime" # WakaTime support
+        # "wakatime" # WakaTime support
       ];
 
       # These keys so weird sometimes...
