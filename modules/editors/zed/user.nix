@@ -23,6 +23,7 @@ in {
         "nix" # Nix support
         "lua" # Lua support
         "markdown-oxide" # PKM Markdown Language Server
+        "xml" # XML syntax support
 
         # Themes
         "catppuccin" # Catppuccin Theme
