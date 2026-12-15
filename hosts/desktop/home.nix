@@ -46,6 +46,7 @@
     ../../modules/programs/media/obs-studio/user.nix
     ../../modules/programs/media/showtime/user.nix
     ../../modules/programs/messengers/element-desktop/user.nix
+    ../../modules/programs/messengers/nheko/user.nix
     ../../modules/programs/messengers/telegram-desktop/user.nix
     ../../modules/programs/messengers/vesktop/user.nix
     ../../modules/programs/nemo/user.nix
@@ -60,13 +61,13 @@
     git.user.enable = true;
     scrcpy.user.enable = true;
     gpg.user.enable = true;
-    wakatime.user.enable = true;
+    wakatime.user.enable = false;
     zellij.user.enable = true;
   };
 
   modules.desktop = {
     hypr.user = {
-      enable = true;
+      enable = false;
       monitors = [
         {
           output = "DP-3";
@@ -124,6 +125,7 @@
     };
     messengers = {
       element-desktop.user.enable = true;
+      nheko.user.enable = true;
       telegram-desktop.user.enable = true;
       vesktop.user.enable = true;
     };
