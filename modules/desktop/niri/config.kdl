@@ -91,7 +91,15 @@ window-rule {
     match app-id=r#"^dev\.zed\.Zed$"#
     match app-id=r#"^md\.obsidian\.Obsidian$"#
     match app-id="^codium$"
+    match app-id="^anki$" title="repinek - Anki"
 
+    default-column-width { proportion 1.0; }
+}
+
+window-rule {
+    match app-id="^anki$" title="Статистика" // Language specific
+
+    open-floating false
     default-column-width { proportion 1.0; }
 }
 
