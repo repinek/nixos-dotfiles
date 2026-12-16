@@ -46,12 +46,14 @@ in {
 
     programs.librewolf = {
       enable = true;
+      # package = pkgs.librewolf-bin;
 
-      languagePacks = [
-        "en-GB"
-        "ru"
-        "uk-UA"
-      ];
+      # https://github.com/NixOS/nixpkgs/issues/509190
+      # languagePacks = [
+      #   "en-GB"
+      #   "ru"
+      #   "uk-UA"
+      # ];
 
       profiles.repinek = {
         id = 0;
