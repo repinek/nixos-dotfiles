@@ -9,10 +9,6 @@ in {
   options.modules.editors.zed.user.enable = mkEnableOption "Zed editor";
 
   config = mkIf cfg.enable {
-    # Dotnet 10 SDK for roslyn
-    # home.packages = [pkgs.dotnet-sdk_10];
-    # home.sessionVariables.DOTNET_ROOT = "${pkgs.dotnet-sdk_10}/share/dotnet";
-
     programs.zed-editor = {
       enable = true;
 

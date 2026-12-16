@@ -34,9 +34,6 @@ in {
       ffmpeg
 
       vim
-
-      python3 # For basic scripts and agents
-      python3Packages.pip
     ];
   };
 }

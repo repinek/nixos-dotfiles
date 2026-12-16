@@ -17,7 +17,6 @@ in {
     home.packages = with pkgs; [
       trashy # Replaces rm; no Home Manager module is available
       libnotify
-      nixd # Nix LSP
     ];
 
     programs = {

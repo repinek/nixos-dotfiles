@@ -11,10 +11,11 @@
 
     ../../modules/cli/platform-tools/system.nix
 
+    ../../modules/core/base-packages/system.nix
     ../../modules/core/btrfs-tools/system.nix
+    ../../modules/core/development/system.nix
     ../../modules/core/fonts/system.nix
     ../../modules/core/nix/system.nix
-    ../../modules/core/base-packages/system.nix
     ../../modules/core/security/system.nix
     ../../modules/core/system/system.nix
 
@@ -49,6 +50,7 @@
   modules.core = {
     btrfsTools.system.enable = true;
     fonts.system.enable = true;
+    development-utils.system.enable = true;
     nix.system.enable = true;
     basePackages.system.enable = true;
     security.system.enable = true;
