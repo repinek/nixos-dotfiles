@@ -72,10 +72,11 @@ nixos-dotfiles
 ├── modules                 # Reusable system and user modules
 │   ├── cli
 │   ├── core
+│   │   ├── base-packages   # Base system packages
 │   │   ├── btrfs-tools
+│   │   ├── development
 │   │   ├── fonts
 │   │   ├── nix
-│   │   ├── base-packages   # Base system packages
 │   │   ├── security
 │   │   └── system
 │   ├── desktop
