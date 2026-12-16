@@ -6,7 +6,7 @@
 }:
 with lib; let
   cfg = config.modules.editors.re.ida-pro.user;
-  mkHiddenDesktopFile = import ../../../../lib/mkHiddenDesktopFile.nix;
+  mkHiddenDesktopFile = import ../../../../lib/mk-hidden-desktop-file.nix;
 in {
   options.modules.editors.re.ida-pro.user.enable = mkEnableOption "IDA Pro disassembler and debugger";
 

@@ -17,7 +17,9 @@ in {
       inter
       roboto
       plus-jakarta-sans
-      google-sans # From custom packages
+      (pkgs.google-fonts.override {
+        fonts = ["Google Sans"];
+      })
 
       corefonts # Microsoft Core Fonts (unfree)
 

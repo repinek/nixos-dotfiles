@@ -5,14 +5,14 @@
 }:
 with lib; let
   cfg = config.modules.desktop.noctalia.user;
-  mkHiddenDesktopFile = import ../../../lib/mkHiddenDesktopFile.nix;
+  mkHiddenDesktopFile = import ../../../lib/mk-hidden-desktop-file.nix;
 in {
   options.modules.desktop.noctalia.user.enable = mkEnableOption "Noctalia";
 
   imports = [
     ./settings.nix
     ./templates/fastfetch.nix
-    ./templates/niri_overview.nix
+    ./templates/niri-overview.nix
     ./templates/wallpaper.nix
   ];
 

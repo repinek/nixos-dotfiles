@@ -4,9 +4,9 @@
   ...
 }:
 with lib; let
-  cfg = config.modules.desktop.mime.user;
+  cfg = config.modules.desktop.mimeApps.user;
 in {
-  options.modules.desktop.mime.user.enable = mkEnableOption "MIME type associations";
+  options.modules.desktop.mimeApps.user.enable = mkEnableOption "MIME type associations";
 
   config = mkIf cfg.enable {
     xdg.mimeApps = {

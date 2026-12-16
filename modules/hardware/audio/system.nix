@@ -4,11 +4,11 @@
   ...
 }:
 with lib; let
-  cfg = config.modules.hardware.audio.system;
+  cfg = config.modules.hardware.pipewire.system;
 in {
-  options.modules.hardware.audio.system = {
+  options.modules.hardware.pipewire.system = {
     enable = mkEnableOption "Audio";
-    audio_buffer = mkOption {
+    audioBuffer = mkOption {
       type = types.ints.unsigned;
       default = 1024;
       description = "Audio buffer size for PipeWire and SDL";
@@ -29,7 +29,7 @@ in {
 
     environment.sessionVariables = {
       SDL_AUDIODRIVER = "pipewire";
-      PIPEWIRE_LATENCY = "${toString cfg.audio_buffer}/48000";
+      PIPEWIRE_LATENCY = "${toString cfg.audioBuffer}/48000";
     };
   };
 }

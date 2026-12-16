@@ -17,14 +17,6 @@ stdenv.mkDerivation {
     stripRoot = true;
   };
 
-  meta = {
-    description = "Continuation of Il2CppInspector - A powerful automated tool for reverse engineering Unity IL2CPP binaries.";
-    homepage = "https://github.com/LukeFZ/Il2CppInspectorRedux";
-    license = lib.licenses.agpl3Only;
-    mainProgram = "il2cpp-inspector";
-    platforms = ["x86_64-linux"];
-  };
-
   nativeBuildInputs = [makeWrapper autoPatchelfHook];
   buildInputs = [gcc.cc.lib];
 
@@ -45,4 +37,12 @@ stdenv.mkDerivation {
 
     runHook postInstall
   '';
+
+  meta = {
+    description = "A powerful automated tool for reverse engineering Unity IL2CPP binaries";
+    homepage = "https://github.com/LukeFZ/Il2CppInspectorRedux";
+    license = lib.licenses.agpl3Only;
+    mainProgram = "il2cpp-inspector";
+    platforms = ["x86_64-linux"];
+  };
 }

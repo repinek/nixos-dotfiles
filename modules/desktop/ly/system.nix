@@ -8,7 +8,7 @@ with lib; let
 in {
   options.modules.desktop.ly.system = {
     enable = mkEnableOption "Ly display manager";
-    remove_brightness_keys = mkEnableOption "Remove brightness keys";
+    removeBrightnessKeys = mkEnableOption "Remove brightness keys";
   };
 
   config = mkIf cfg.enable {
@@ -26,7 +26,7 @@ in {
           dur_file_path = "/etc/ly/blackhole-smooth-240x67.dur";
           session_log = null;
         }
-        (mkIf cfg.remove_brightness_keys {
+        (mkIf cfg.removeBrightnessKeys {
           brightness_up_key = null;
           brightness_down_key = null;
         })

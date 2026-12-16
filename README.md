@@ -51,6 +51,13 @@ Declarative [NixOS](https://nixos.org) configuration with Home Manager for daily
 
 ## Structure
 
+> I don't strictly separate personal settings from the regular modules, so for now you may find them in either place.
+>
+> I'm not sure I need multi-user support, so I might simplify this to a single-user configuration later.
+
+`home.nix` files contain Home Manager configuration 
+`system.nix` files contain NixOS configuration
+
 ```
 nixos-dotfiles
 ├── assets                  # Static assets: screenshots, wallpapers, etc.
@@ -61,21 +68,22 @@ nixos-dotfiles
 │       ├── system.nix      # NixOS configuration for this host
 │       └── hardware-configuration.nix
 ├── lib                     # Helpers
-│   └── mkNixos.nix
+│   └── mk-nixos.nix
 ├── modules                 # Reusable system and user modules
 │   ├── cli
 │   ├── core
-│   │   ├── btrfs
+│   │   ├── btrfs-tools
 │   │   ├── fonts
 │   │   ├── nix
-│   │   ├── packages        # Base system packages
+│   │   ├── base-packages   # Base system packages
 │   │   ├── security
 │   │   └── system
 │   ├── desktop
 │   │   ├── hypr            # hypr ecosystem
 │   │   │   └── hyprland
 │   │   ├── ly
-│   │   ├── mime
+│   │   ├── mime-apps
+│   │   ├── niri
 │   │   ├── noctalia
 │   │   └── theme
 │   ├── editors

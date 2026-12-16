@@ -41,7 +41,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "ida-pro";
-  version = "9.2";
+  version = "9.2.250908";
 
   # Use nix-store --add-fixed to add files
   src = requireFile {
@@ -158,7 +158,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   meta = with lib; {
-    description = "A powerful disassembler, decompiler and a versatile debugger. In one tool.";
+    description = "The world's smartest and most feature-full disassembler";
     homepage = "https://hex-rays.com/ida-pro/";
     changelog = "https://hex-rays.com/products/ida/news/";
     license = licenses.unfreeRedistributable;

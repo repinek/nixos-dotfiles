@@ -5,14 +5,14 @@
   ...
 }:
 with lib; let
-  cfg = config.modules.core.packages.system;
+  cfg = config.modules.core.basePackages.system;
 in {
   # Put system-level packages here when they are:
   # 1. Needed before the user session starts
   # 2. Needed when running as root
   # 3. Used with hardware
   # 4. Not available as a Home Manager module
-  options.modules.core.packages.system.enable = mkEnableOption "Base system packages";
+  options.modules.core.basePackages.system.enable = mkEnableOption "Base system packages";
 
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [

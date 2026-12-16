@@ -6,7 +6,7 @@
 }:
 with lib; let
   cfg = config.modules.editors.nixvim.user;
-  mkHiddenDesktopFile = import ../../../lib/mkHiddenDesktopFile.nix;
+  mkHiddenDesktopFile = import ../../../lib/mk-hidden-desktop-file.nix;
 in {
   options.modules.editors.nixvim.user.enable = mkEnableOption "nixvim - neovim for nix";
 

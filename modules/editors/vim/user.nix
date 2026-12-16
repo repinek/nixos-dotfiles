@@ -6,7 +6,7 @@
 }:
 with lib; let
   cfg = config.modules.editors.vim.user;
-  mkHiddenDesktopFile = import ../../../lib/mkHiddenDesktopFile.nix;
+  mkHiddenDesktopFile = import ../../../lib/mk-hidden-desktop-file.nix;
 in {
   options.modules.editors.vim.user.enable = mkEnableOption "Vi IMproved";
 

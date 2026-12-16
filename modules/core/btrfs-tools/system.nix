@@ -5,9 +5,9 @@
   ...
 }:
 with lib; let
-  cfg = config.modules.core.btrfs.system;
+  cfg = config.modules.core.btrfsTools.system;
 in {
-  options.modules.core.btrfs.system.enable = mkEnableOption "Btrfs utilities";
+  options.modules.core.btrfsTools.system.enable = mkEnableOption "Btrfs tools";
 
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [

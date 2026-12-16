@@ -26,7 +26,7 @@ stdenvNoCC.mkDerivation {
   '';
 
   meta = with lib; {
-    description = "AI-powered reverse engineering assistant that bridges IDA Pro with language models through MCP.";
+    description = "AI-powered reverse engineering assistant that bridges IDA Pro with language models through MCP";
     homepage = "https://github.com/mrexodia/ida-pro-mcp";
     license = licenses.mit;
     platforms = ["x86_64-linux"];

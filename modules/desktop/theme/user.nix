@@ -6,7 +6,7 @@
 }:
 with lib; let
   cfg = config.modules.desktop.theme.user;
-  mkHiddenDesktopFile = import ../../../lib/mkHiddenDesktopFile.nix;
+  mkHiddenDesktopFile = import ../../../lib/mk-hidden-desktop-file.nix;
 in {
   # FIXME: Consider moving shared settings from Noctalia here
   # The current split between theme and Noctalia settings is unclear

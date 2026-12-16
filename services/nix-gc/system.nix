@@ -4,9 +4,9 @@
   ...
 }:
 with lib; let
-  cfg = config.services.nix-gc.system;
+  cfg = config.services.nixGc.system;
 in {
-  options.services.nix-gc.system.enable = mkEnableOption "Nix garbage collection and store optimisation";
+  options.services.nixGc.system.enable = mkEnableOption "Nix garbage collection and store optimisation";
 
   config = mkIf cfg.enable {
     nix.gc = {

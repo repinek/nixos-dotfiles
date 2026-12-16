@@ -5,12 +5,12 @@
   ...
 }:
 with lib; let
-  cfg = config.modules.core.packages.user;
+  cfg = config.modules.core.basePackages.user;
 in {
   # Put user-level packages here when they:
   # 1. Have a Home Manager module
   # 2. Replace common CLI tools
-  options.modules.core.packages.user.enable = mkEnableOption "Base user packages";
+  options.modules.core.basePackages.user.enable = mkEnableOption "Base user packages";
 
   config = mkIf cfg.enable {
     # Replaces commands aliased in Fish
@@ -25,6 +25,7 @@ in {
       bat.enable = true; # cat
       eza.enable = true; # ls
       ripgrep.enable = true; # grep
+
       direnv = {
         enable = true;
         nix-direnv.enable = true;

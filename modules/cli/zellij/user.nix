@@ -5,7 +5,7 @@
 }:
 with lib; let
   cfg = config.modules.cli.zellij.user;
-  mkHiddenDesktopFile = import ../../../lib/mkHiddenDesktopFile.nix;
+  mkHiddenDesktopFile = import ../../../lib/mk-hidden-desktop-file.nix;
 in {
   options.modules.cli.zellij.user.enable = mkEnableOption "Zellij";
 

@@ -10,7 +10,7 @@
     ./settings/obsidian/user.nix
     ./settings/sops/user.nix # sops has no corresponding module, so its settings are always generated
 
-    ../../modules/core/packages/user.nix
+    ../../modules/core/base-packages/user.nix
 
     ../../modules/cli/fastfetch/user.nix
     ../../modules/cli/gh/user.nix
@@ -23,7 +23,7 @@
   ];
 
   modules.core = {
-    packages.user.enable = true;
+    basePackages.user.enable = true;
   };
 
   modules.cli = {

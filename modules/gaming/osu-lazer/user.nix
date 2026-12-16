@@ -6,7 +6,7 @@
 }:
 with lib; let
   cfg = config.modules.gaming.osu-lazer.user;
-  mkHiddenDesktopFile = import ../../../lib/mkHiddenDesktopFile.nix;
+  mkHiddenDesktopFile = import ../../../lib/mk-hidden-desktop-file.nix;
 in {
   options.modules.gaming.osu-lazer.user.enable = mkEnableOption "osu!lazer";
 

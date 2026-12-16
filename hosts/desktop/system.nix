@@ -11,10 +11,10 @@
 
     ../../modules/cli/platform-tools/system.nix
 
-    ../../modules/core/btrfs/system.nix
+    ../../modules/core/btrfs-tools/system.nix
     ../../modules/core/fonts/system.nix
     ../../modules/core/nix/system.nix
-    ../../modules/core/packages/system.nix
+    ../../modules/core/base-packages/system.nix
     ../../modules/core/security/system.nix
     ../../modules/core/system/system.nix
 
@@ -47,19 +47,19 @@
   };
 
   modules.core = {
-    btrfs.system.enable = true;
+    btrfsTools.system.enable = true;
     fonts.system.enable = true;
     nix.system.enable = true;
-    packages.system.enable = true;
+    basePackages.system.enable = true;
     security.system.enable = true;
     system.enable = true;
   };
 
   modules.desktop = {
-    hypr.system.enable = true;
+    hypr.system.enable = false;
     ly.system = {
       enable = true;
-      remove_brightness_keys = true;
+      removeBrightnessKeys = true;
     };
     niri.system.enable = true;
   };
@@ -70,9 +70,9 @@
   };
 
   modules.hardware = {
-    audio.system = {
+    pipewire.system = {
       enable = true;
-      audio_buffer = 256;
+      audioBuffer = 256;
     };
     nvidia.system = {
       enable = true;
@@ -83,8 +83,8 @@
   modules.programs = {
     localsend.system.enable = true;
     media = {
-      loupe.system.enable = true;
-      showtime.system.enable = true;
+      loupe.system.dbus.enable = true;
+      showtime.system.dbus.enable = true;
     };
     throne.system.enable = true;
   };
@@ -94,6 +94,14 @@
     starship.system.enable = true;
   };
 
+  nixpkgs.overlays = [
+    (_: prev: {
+      showtime = prev.showtime.overrideAttrs (old: {
+        makeWrapperArgs = (old.makeWrapperArgs or []) ++ ["--set" "GSK_RENDERER" "gl"];
+      });
+    })
+  ];
+
   services = {
     backup.system.enable = true;
     btrfs.autoScrub = {
@@ -102,7 +110,7 @@
       fileSystems = ["/" "/mnt/Old"];
     };
     gnome-keyring.system.enable = true;
-    nix-gc.system.enable = true;
+    nixGc.system.enable = true;
 
     syncthing = {
       system.enable = true;

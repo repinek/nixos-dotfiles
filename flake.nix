@@ -37,7 +37,7 @@
   };
 
   outputs = {nixpkgs, ...} @ inputs: let
-    mkNixos = import ./lib/mkNixos.nix {inherit inputs;};
+    mkNixos = import ./lib/mk-nixos.nix {inherit inputs;};
 
     legacyPackages = nixpkgs.legacyPackages.x86_64-linux;
   in {
