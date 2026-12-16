@@ -393,6 +393,24 @@ in {
               definedAliases = ["@yt"];
             };
 
+            genius = {
+              name = "Genius lyrics";
+              urls = [
+                {
+                  template = "https://genius.com/search";
+                  params = [
+                    {
+                      name = "q";
+                      value = "{searchTerms}";
+                    }
+                  ];
+                }
+              ];
+
+              icon = "https://assets.genius.com/favicon.svg";
+              definedAliases = ["@ly"]; # lyrics
+            };
+
             # I wanna add this, but it's not working because youtube
             # youtubeHistory = {
             #   name = "Youtube History";
