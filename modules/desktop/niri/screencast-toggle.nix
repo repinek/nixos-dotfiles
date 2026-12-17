@@ -18,6 +18,7 @@
       pkgs.jq
       pkgs.coreutils
       pkgs.util-linux
+      pkgs.libnotify
     ];
 
     text = ''
@@ -62,8 +63,10 @@
 
       if jq -e --arg app_id "$app_id" 'index($app_id) != null' "$state_file" > /dev/null; then
         printf 'Hidden from screencasts: %s\n' "$app_id"
+        notify-send 'Screencast' "Hidden: $app_id" # Added by AI
       else
         printf 'Visible in screencasts: %s\n' "$app_id"
+        notify-send 'Screencast' "Visible: $app_id" # Added by AI
       fi
     '';
   };

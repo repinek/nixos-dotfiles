@@ -144,7 +144,15 @@ layer-rule {
     block-out-from "screencast" // kind="hide" waiting for update
 }
 
-// Disable Alt + Tab, Mod + Tab, Mod + ~
+// Blur
+window-rule {
+    background-effect {
+        blur true
+        noise 0.02
+    }
+}
+
+// Disable Alt + Tab, Mod + Tab, Mod + `
 recent-windows { off; }
 
 binds {
@@ -185,6 +193,9 @@ binds {
 
     Mod+O { consume-window-into-column; }
     Mod+P { expel-window-from-column; }
+
+    // Toggle overview with Mod + grave
+    Mod+grave repeat=false { toggle-overview; }
 
     // Quit Niri with Mod + Shift + M
     Mod+Shift+M repeat=false { quit; }
