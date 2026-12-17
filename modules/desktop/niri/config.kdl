@@ -79,9 +79,9 @@ hotkey-overlay { skip-at-startup; }
 screenshot-path "~/Media/Screenshots/%Y/%m/Screenshot_%Y-%m-%d_%H-%M-%S.png"
 
 // Workspaces
-workspace "browser"
-workspace "social"
-workspace "code"
+workspace "code" // First
+workspace "browser" // Second
+workspace "social" // Third
 
 // Window rules
 // Open a full window instead 0.5
@@ -197,9 +197,9 @@ binds {
     // Satty will be here later
 
     // Switch workspaces with Mod + [1/9]
-    Mod+1 { focus-workspace "browser"; }
-    Mod+2 { focus-workspace "social"; }
-    Mod+3 { focus-workspace "code"; }
+    Mod+1 { focus-workspace "code"; }
+    Mod+2 { focus-workspace "browser"; }
+    Mod+3 { focus-workspace "social"; }
     Mod+4 { focus-workspace 4; }
     Mod+5 { focus-workspace 5; }
     Mod+6 { focus-workspace 6; }
