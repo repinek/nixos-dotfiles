@@ -20,6 +20,7 @@ in {
         "lua" # Lua support
         "markdown-oxide" # PKM Markdown Language Server
         "xml" # XML syntax support
+        "kdl" # KDL syntax highlighting
 
         # Themes
         "catppuccin" # Catppuccin Theme
