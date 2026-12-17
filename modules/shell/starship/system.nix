@@ -13,6 +13,19 @@ in {
     programs.starship = {
       enable = true;
       presets = ["plain-text-symbols"];
+
+      settings.git_status = {
+        conflicted = "conflict ";
+        stashed = "stash ";
+        deleted = "del ";
+        renamed = "ren ";
+        modified = "mod ";
+        staged = "stg ";
+        untracked = "new ";
+        ahead = "ahead ";
+        behind = "behind ";
+        diverged = "diverged ";
+      };
     };
   };
 }
