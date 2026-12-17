@@ -90,7 +90,7 @@
 
       templates = {
         builtin_ids = ["alacritty" "btop" "hyprland" "gtk3" "gtk4" "kcolorscheme" "qt" "niri"];
-        community_ids = ["pywalfox-beta4" "discord" "obsidian" "vscode" "obs" "zed" "codex" "ungoogled-chromium" "neovim"];
+        community_ids = ["pywalfox" "discord" "obsidian" "vscode" "obs" "zed" "codex" "ungoogled-chromium" "neovim"];
       };
     };
 
