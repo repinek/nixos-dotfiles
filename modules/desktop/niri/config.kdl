@@ -204,7 +204,7 @@ binds {
     Print repeat=false hotkey-overlay-title="Take a Region Screenshot" { screenshot show-pointer=false; }
     Ctrl+Print repeat=false hotkey-overlay-title="Take a Screen Screenshot" { screenshot-screen show-pointer=false; }
     Alt+Print repeat=false hotkey-overlay-title="Take a Window Screenshot" { screenshot-window show-pointer=false; }
-    // Ctrl+Shift+Print hotkey-overlay-title="Pick Screen Color" { spawn "noctalia msg color-pick"; } Not available in current version, hyprpicker is not working since niri don't have wayland protocol
+    Ctrl+Shift+Print hotkey-overlay-title="Pick Screen Color" { spawn-sh "noctalia msg color-pick"; }
     // Satty will be here later
 
     // Switch workspaces with Mod + [1/9]
@@ -233,9 +233,11 @@ binds {
     Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
     Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
 
-    // Locked bindings for Noctalia OSD
+    // Locked Audio bindings for Noctalia OSD
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
     XF86AudioPlay allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
     XF86AudioPause allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    Mod+Ctrl+J repeat=false { spawn-sh "noctalia msg media previous"; }
+    Mod+Ctrl+K repeat=false { spawn-sh "noctalia msg media next"; }
 }
