@@ -14,9 +14,13 @@
 
     ../../modules/cli/fastfetch/user.nix
     ../../modules/cli/gh/user.nix
+    ../../modules/cli/git/user.nix
     ../../modules/cli/ssh/user.nix
+    ../../modules/cli/yazi/user.nix
+    ../../modules/cli/zellij/user.nix
 
     ../../modules/editors/agents/codex/user.nix
+    ../../modules/editors/nixvim/user.nix
     ../../modules/editors/vim/user.nix
 
     ../../modules/shell/fish/user.nix
@@ -29,14 +33,18 @@
   modules.cli = {
     fastfetch.user.enable = true;
     gh.user.enable = true;
+    git.user.enable = true;
     ssh.user.enable = true;
+    yazi.user.enable = true;
+    zellij.user.enable = true;
   };
 
   modules.editors = {
     agents = {
       codex.user.enable = true;
     };
-    vim.user.enable = true;
+    nixvim.user.enable = true;
+    vim.user.enable = false;
   };
 
   modules.shell = {

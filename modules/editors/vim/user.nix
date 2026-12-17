@@ -16,7 +16,7 @@ in {
       # The GUI is not needed
       packageConfigurable = pkgs.vim;
 
-      defaultEditor = true;
+      # defaultEditor = true; # nixvim used instead
 
       settings = {
         number = true;
@@ -29,12 +29,6 @@ in {
         smartcase = true;
         hidden = true;
       };
-
-      extraConfig = ''
-        set clipboard=unnamedplus
-
-        imap jj <Esc>
-      '';
     };
 
     xdg.dataFile =

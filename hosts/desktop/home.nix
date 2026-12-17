@@ -6,10 +6,8 @@
 
     ../../modules/cli/beets/user.nix
     ../../modules/cli/scrcpy/user.nix
-    ../../modules/cli/git/user.nix
     ../../modules/cli/gpg/user.nix
     ../../modules/cli/wakatime/user.nix
-    ../../modules/cli/zellij/user.nix
 
     ../../modules/desktop/hypr/user.nix
     ../../modules/desktop/mime-apps/user.nix
@@ -17,7 +15,6 @@
     ../../modules/desktop/noctalia/user.nix
     ../../modules/desktop/theme/user.nix
 
-    ../../modules/editors/nixvim/user.nix
     ../../modules/editors/obsidian/user.nix
     ../../modules/editors/re/ghidra/user.nix
     ../../modules/editors/re/ida-pro/user.nix
@@ -58,11 +55,9 @@
 
   modules.cli = {
     beets.user.enable = true;
-    git.user.enable = true;
     scrcpy.user.enable = true;
     gpg.user.enable = true;
     wakatime.user.enable = false;
-    zellij.user.enable = true;
   };
 
   modules.desktop = {
@@ -85,7 +80,6 @@
   };
 
   modules.editors = {
-    nixvim.user.enable = true;
     obsidian.user.enable = true;
     re = {
       ghidra.user.enable = true;

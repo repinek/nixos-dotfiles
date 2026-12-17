@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  pkgs,
   ...
 }:
 with lib; let
@@ -13,20 +12,18 @@ in {
   config = mkIf cfg.enable {
     programs.nixvim = {
       enable = true;
-
-      extraPlugins = with pkgs; [
-        vimPlugins.base16-nvim
-      ];
-
-      extraConfigLua = ''
-        local ok, matugen = pcall(require, 'matugen')
-        if ok then matugen.setup() end
-      '';
+      defaultEditor = true;
+      viAlias = true;
+      vimAlias = true;
 
       imports = [
+        ./colorscheme.nix
         ./keymaps.nix
+        ./options.nix
 
+        ./plugins/lualine.nix
         ./plugins/obsidian.nix
+        ./plugins/telescope.nix
         ./plugins/transparency.nix
       ];
     };
