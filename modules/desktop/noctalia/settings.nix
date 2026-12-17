@@ -90,7 +90,7 @@
 
       templates = {
         builtin_ids = ["alacritty" "btop" "hyprland" "gtk3" "gtk4" "kcolorscheme" "qt" "niri"];
-        community_ids = ["pywalfox" "discord" "obsidian" "vscode" "obs" "zed" "codex" "ungoogled-chromium" "neovim"];
+        community_ids = ["pywalfox" "discord" "obsidian" "vscode" "obs" "zed" "codex" "ungoogled-chromium"];
       };
     };
 
@@ -161,9 +161,10 @@
     };
 
     osd = {
-      background_opacity = 0.6; # Same as bar
+      background_opacity = 0.8; # Same as bar
       kinds = {
         # Don't show OSD for
+        keyboard_layout = false;
         lock_keys = false; # Caps Lock, Num Lock, Scroll Lock
         nightlight = false;
       };
@@ -180,8 +181,8 @@
     widget = {
       # Left section
       clock = {
-        format = "{:%d/%m %H:%M:%S}";
-        tooltip_format = "{:%H:%M:%S %A, %d %B %Y}";
+        format = "{:%H:%M:%S - %A, %b %d}";
+        tooltip_format = "{:%H:%M:%S - %A, %B %d %Y}";
         capsule = true;
         capsule_opacity = 0.5;
         capsule_padding = 10;
@@ -222,7 +223,7 @@
       padding = 10;
       radius = 0;
 
-      background_opacity = 0.6; # not sure, maybe set to 1
+      background_opacity = 0.8; # not sure, maybe set to 1
       scale = 1;
       thickness = 32;
 
