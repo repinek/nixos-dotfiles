@@ -49,7 +49,6 @@
         categories = false;
         show_app_origin_indicator = false;
         compact = true;
-        pinned = ["org.telegram.desktop"];
       };
 
       # R - Reboot, S - Shutdown, disable others
