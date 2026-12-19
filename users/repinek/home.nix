@@ -20,7 +20,7 @@
     ../../modules/cli/zellij/user.nix
 
     ../../modules/editors/agents/codex/user.nix
-    ../../modules/editors/nixvim/user.nix
+    ../../modules/editors/neovim/user.nix
     ../../modules/editors/vim/user.nix
 
     ../../modules/shell/fish/user.nix
@@ -43,7 +43,7 @@
     agents = {
       codex.user.enable = true;
     };
-    nixvim.user.enable = true;
+    neovim.user.enable = true;
     vim.user.enable = false;
   };
 

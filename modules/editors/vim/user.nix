@@ -16,7 +16,7 @@ in {
       # The GUI is not needed
       packageConfigurable = pkgs.vim;
 
-      # defaultEditor = true; # nixvim used instead
+      # defaultEditor = true; # neovim used instead
 
       settings = {
         number = true;
