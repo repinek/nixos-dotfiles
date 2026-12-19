@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }:
 with lib; let
@@ -42,8 +43,14 @@ in {
         };
 
         # Appearance
-        # theme = "Catppuccin Mocha"; # Commented because it's resevery nixos-switch
+        # theme = "Rosé Pine"
         icon_theme = "Zed (Default)";
+
+        theme_overrides."Rosé Pine" = {
+          "background.appearance" = "transparent";
+          background = "#191724cc";
+          "editor.background" = "#00000000";
+        };
 
         buffer_font_family = "JetBrainsMono Nerd Font Mono";
         buffer_font_size = 16;
@@ -105,6 +112,7 @@ in {
           lua-language-server.settings.Lua = {
             workspace.library = [
               "${config.wayland.windowManager.hyprland.finalPackage}/share/hypr/stubs"
+              "${pkgs.neovim-unwrapped}/share/nvim/runtime"
             ];
             diagnostics.global = ["hl"];
           };
