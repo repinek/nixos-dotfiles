@@ -11,7 +11,11 @@ in {
   config = mkIf cfg.enable {
     security = {
       polkit.enable = true; # Control system-wide privileges
-      sudo.keepTerminfo = true; # Preserve terminal information when using sudo
+
+      # Use sudo-rs instead sudo
+      # I'm not okay when my sudo command have 500k lines codebase
+      sudo.enable = false;
+      sudo-rs.enable = true;
     };
   };
 }
