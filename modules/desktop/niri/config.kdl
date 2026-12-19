@@ -176,8 +176,7 @@ binds {
     Mod+F repeat=false { maximize-column; }
     Mod+Shift+F repeat=false { fullscreen-window; }
     Mod+W repeat=false { switch-preset-column-width; }
-    // TODO: custom floating script
-    Mod+V repeat=false { toggle-window-floating; }
+    Mod+V repeat=false { spawn "niri-toggle-floating"; } // Custom script
     // Mod+Shift+V repeat=false { switch-focus-between-floating-and-tiling; } conflict with noctalia idk
 
     // Should I here column or window? I don't know...
