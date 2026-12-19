@@ -5,7 +5,6 @@
   # - Colorize all icons
   # - No rounded corners
   # - Noctalia generates themes for almost all apps (using templates)
-  # - No animations
   programs.noctalia.settings = {
     # omg why noctalia sometimes so weird
     # I wanted to sort it like in GUI, but not shows me what changed, so i guess let it be like this
@@ -160,7 +159,7 @@
     };
 
     osd = {
-      background_opacity = 0.8; # Same as bar
+      background_opacity = 0.8;
       kinds = {
         # Don't show OSD for
         keyboard_layout = false;
@@ -184,14 +183,14 @@
         tooltip_format = "{:%H:%M:%S - %A, %B %d %Y}";
         capsule = true;
         capsule_opacity = 0.5;
-        capsule_padding = 10;
-        capsule_radius = 0;
+        capsule_padding = 6;
       };
 
       workspaces = {
         empty_color = "shadow";
         occupied_color = "on_surface";
         style = "minimal";
+        hide_when_empty = true;
       };
 
       privacy.hide_inactive = true;
@@ -219,10 +218,12 @@
 
       margin_edge = 0;
       margin_ends = 0;
-      padding = 10;
+      padding = 6;
       radius = 0;
+      widget_spacing = 6;
+      capsule_radius = 0;
 
-      background_opacity = 0.8; # not sure, maybe set to 1
+      background_opacity = 0.8;
       scale = 1;
       thickness = 32;
 
@@ -238,8 +239,7 @@
           id = "g1";
           members = ["network" "volume"];
           opacity = 0.5;
-          padding = 10;
-          radius = 0;
+          padding = 6;
         }
       ];
     };
