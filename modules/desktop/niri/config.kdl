@@ -238,6 +238,6 @@ binds {
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
     XF86AudioPlay allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
     XF86AudioPause allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
-    Mod+Ctrl+J repeat=false { spawn-sh "noctalia msg media previous"; }
-    Mod+Ctrl+K repeat=false { spawn-sh "noctalia msg media next"; }
+    Mod+Ctrl+H repeat=false hotkey-overlay-title="Previous Track" { spawn-sh "noctalia msg media previous"; }
+    Mod+Ctrl+L repeat=false hotkey-overlay-title="Previous Track" { spawn-sh "noctalia msg media next"; }
 }
