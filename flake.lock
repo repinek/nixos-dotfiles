@@ -63,11 +63,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797417648,
-        "narHash": "sha256-URfM6so/o4Mh9wA0T7iBfvT2Xevi/+fPMdIa7mvvlxk=",
+        "lastModified": 1797915466,
+        "narHash": "sha256-eFhoNVHalk27FJia/fBHQhcvUpJ4t9FOTR8G8VXZiek=",
         "owner": "repinek",
         "repo": "osu-lazer-flake",
-        "rev": "b587a17e50db5bc4c5e36214075e23362a05ad1f",
+        "rev": "1c39d187f1ca85d9984515fa215ad7f46114ffcd",
         "type": "github"
       },
       "original": {
