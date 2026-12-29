@@ -27,7 +27,8 @@ in {
 
       rustup # Rust toolchain
 
-      python314 # For basic scripts and agents
+      # AI: remove doc
+      (removeAttrs python314 ["doc"]) # For basic scripts and agents
       python314Packages.pip
       uv # Alternative Python package manager
 

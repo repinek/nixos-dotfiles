@@ -15,6 +15,31 @@ in {
     programs.anki = {
       enable = true;
 
+      # Added by AI: Include the transitive orjson dependency in Anki's offline build
+      package = pkgs.anki.overrideAttrs (finalAttrs: previousAttrs: {
+        env =
+          previousAttrs.env
+          // {
+            UV_FIND_LINKS = toString (pkgs.symlinkJoin {
+              name = "anki-offline-wheels";
+              paths = [
+                previousAttrs.env.UV_FIND_LINKS
+                pkgs.anki.python.pkgs.meteorjson.dist
+              ];
+            });
+          };
+
+        passthru =
+          previousAttrs.passthru
+          // {
+            # Use the patched package when Home Manager adds its wrapper
+            withAddons = addons:
+              (previousAttrs.passthru.withAddons addons).override {
+                anki = finalAttrs.finalPackage;
+              };
+          };
+      });
+
       language = "uk_UA";
 
       reduceMotion = true;

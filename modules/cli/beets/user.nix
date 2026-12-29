@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }:
 with lib; let
@@ -11,6 +12,11 @@ in {
   config = mkIf cfg.enable {
     programs.beets = {
       enable = true;
+      # Added by AI: Skip the unused Discogs plugin while its package fails the metadata check
+      package = pkgs.python3.pkgs.toPythonApplication (pkgs.python3.pkgs.beets.override {
+        pluginOverrides.discogs.enable = false;
+      });
+
       settings = {
         library = "~/Media/Music/.beets/beets-library.db";
         directory = "~/Media/Music/Library";
