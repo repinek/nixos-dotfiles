@@ -79,9 +79,8 @@ hotkey-overlay { skip-at-startup; }
 screenshot-path "~/Media/Screenshots/%Y/%m/Screenshot_%Y-%m-%d_%H-%M-%S.png"
 
 // Workspaces
-workspace "code" // First
-workspace "browser" // Second
-workspace "social" // Third
+workspace "browser"
+workspace "code"
 
 // Window rules
 // Open a full window instead 0.5
@@ -108,17 +107,6 @@ window-rule {
     open-on-workspace "browser"
     open-focused false
 }
-
-window-rule {
-    match app-id=r#"^org\.telegram\.desktop$"#
-    match app-id="^vesktop$"
-    // Exclude Telegram media viewer
-    exclude app-id=r#"^org\.telegram\.desktop$"# title="Media viewer|Переглядач медіа" // Language specific
-
-    open-on-workspace "social"
-    open-focused false
-}
-
 window-rule {
     match app-id="^osu!$"
     match app-id=r#"^com\.mojang\.minecraft$"#
@@ -207,9 +195,9 @@ binds {
     // Satty will be here later
 
     // Switch workspaces with Mod + [1/9]
-    Mod+1 { focus-workspace "code"; }
-    Mod+2 { focus-workspace "browser"; }
-    Mod+3 { focus-workspace "social"; }
+    Mod+1 { focus-workspace "browser"; }
+    Mod+2 { focus-workspace "code"; }
+    Mod+3 { focus-workspace 3; }
     Mod+4 { focus-workspace 4; }
     Mod+5 { focus-workspace 5; }
     Mod+6 { focus-workspace 6; }
@@ -218,9 +206,9 @@ binds {
     Mod+9 { focus-workspace 9; }
 
     // Switch workspaces and move active window with Mod + Shift + [1/9]
-    Mod+Shift+1 { move-window-to-workspace "code"; }
-    Mod+Shift+2 { move-window-to-workspace "browser"; }
-    Mod+Shift+3 { move-window-to-workspace "social"; }
+    Mod+Shift+1 { move-window-to-workspace "browser"; }
+    Mod+Shift+2 { move-window-to-workspace "code"; }
+    Mod+Shift+3 { move-window-to-workspace 3; }
     Mod+Shift+4 { move-window-to-workspace 4; }
     Mod+Shift+5 { move-window-to-workspace 5; }
     Mod+Shift+6 { move-window-to-workspace 6; }
