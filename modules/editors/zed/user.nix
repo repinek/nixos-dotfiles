@@ -22,6 +22,7 @@ in {
         "markdown-oxide" # PKM Markdown Language Server
         "xml" # XML syntax support
         "kdl" # KDL syntax highlighting
+        "neocmake" # CMake grammar and LSP with NeoCMake
 
         # Themes
         "catppuccin" # Catppuccin Theme
