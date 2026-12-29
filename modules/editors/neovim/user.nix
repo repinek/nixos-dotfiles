@@ -4,7 +4,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.editors.neovim.user;
   mkHiddenDesktopFile = import ../../../lib/mk-hidden-desktop-file.nix;
 in {
@@ -47,6 +48,6 @@ in {
     xdg.configFile."nvim/lua/plugins/project.lua".source = ./lua/plugins/project.lua;
     xdg.configFile."nvim/lua/plugins/tree.lua".source = ./lua/plugins/tree.lua;
 
-    xdg.dataFile = mkHiddenDesktopFile "nvim.desktop" "Neovim wrapper";
+    xdg.dataFile = mkHiddenDesktopFile "org.neovim.nvim.desktop" "Neovim wrapper" // mkHiddenDesktopFile "gvim.desktop" "GVim";
   };
 }
