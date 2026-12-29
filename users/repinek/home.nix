@@ -12,6 +12,7 @@
 
     ../../modules/core/base-packages/user.nix
 
+    ../../modules/cli/btop/user.nix
     ../../modules/cli/fastfetch/user.nix
     ../../modules/cli/gh/user.nix
     ../../modules/cli/git/user.nix
@@ -31,6 +32,7 @@
   };
 
   modules.cli = {
+    btop.user.enable = true;
     fastfetch.user.enable = true;
     gh.user.enable = true;
     git.user.enable = true;
